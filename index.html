@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Gallery — Curated Movie Posters</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">Cinema Gallery</h1>
+                <span class="cloud-indicator" id="cloudStatus">
+                    <span class="indicator-dot"></span>
+                    Connecting
+                </span>
+            </div>
+
+            <div class="upload-section">
+                <input type="text" id="movieTitle" class="input-field" placeholder="Film Title">
+                <input type="number" id="movieYear" class="input-field" placeholder="Year">
+                <input type="text" id="movieGenre" class="input-field" placeholder="Genre">
+                <input type="url" id="imageUrl" class="input-field" placeholder="Image URL" title="Right-click on any poster from Letterboxd, TMDb or IMDb and copy image address">
+                
+                <button id="uploadBtn" class="btn-upload" disabled>
+                    Add to Gallery
+                </button>
+                
+                <div class="url-help">
+                    Get poster URLs from <a href="https://letterboxd.com/" target="_blank">Letterboxd</a>, 
+                    <!-- <a href="https://www.themoviedb.org/" target="_blank">TMDb</a> or 
+                    <a href="https://www.imdb.com/" target="_blank">IMDb</a> -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- GALERÍA -->
+        <main class="gallery-section">
+            <div class="gallery-header">
+                <h2>Curated Collection</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search films...">
+                </div>
+            </div>
+
+            <!-- Estado vacío -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🎬</div>
+                <h3>Your gallery is empty</h3>
+                <p>Start building your curated collection of cinema</p>
+            </div>
+
+            <!-- Grid de posters -->
+            <div id="galleryGrid" class="gallery-grid" style="display: none;">
+                <!-- Los posters se cargarán aquí dinámicamente -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para ver imagen completa -->
+    <div id="modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+
+    <!-- Firebase Scripts v9 (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    
+    <!-- Aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>
